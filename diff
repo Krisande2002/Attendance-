@@ -1,0 +1,84 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+export default function AttendanceWebsite() {
+  const [scannedList, setScannedList] = useState([]);
+  const [input, setInput] = useState("");
+
+  function handleScan(e) {
+    e.preventDefault();
+    if (!input.trim()) return;
+    setScannedList((prev) => [...prev, input.trim()]);
+    setInput("");
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-black text-white">
+      {/* Hero */}
+      <section className="text-center py-20 px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl md:text-6xl font-bold mb-4"
+        >
+          Attendance Scanner
+        </motion.h1>
+        <p className="text-lg text-gray-300 mb-8">
+          Scan employee barcodes to mark them present.
+        </p>
+      </section>
+
+      {/* Scanner Section */}
+      <section className="max-w-3xl mx-auto px-6 mb-20">
+        <Card className="rounded-2xl bg-slate-800/60 border-slate-700">
+          <CardContent className="p-8 text-center">
+            <h2 className="text-2xl font-semibold mb-4">
+              Scan Badge
+            </h2>
+            <p className="text-gray-300 mb-6">
+              Use a USB barcode scanner. When you scan a badge, the code will
+              appear here automatically.
+            </p>
+
+            <form onSubmit={handleScan}>
+              <input
+                autoFocus
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Scan barcode here..."
+                className="w-full p-4 rounded-xl bg-black border border-slate-600 text-white text-lg text-center"
+              />
+            </form>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Attendance List */}
+      <section className="max-w-4xl mx-auto px-6 mb-20">
+        <h2 className="text-3xl font-semibold text-center mb-8">
+          Present Employees
+        </h2>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {scannedList.map((id, index) => (
+            <Card
+              key={index}
+              className="rounded-2xl bg-slate-800/60 border-slate-700 text-center"
+            >
+              <CardContent className="p-4">
+                <p className="text-lg font-semibold">{id}</p>
+                <p className="text-green-400 text-sm">Present</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center text-gray-400 py-8 border-t border-slate-800">
+        © {new Date().getFullYear()} Attendance System
+      </footer>
+    </div>
+  );
+}
